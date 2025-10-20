@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Why You Should Be My Girlfriend 💘</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html, body {
+      height:100%;
+      font-family:'Segoe UI', sans-serif;
+      overflow:hidden;
+      position:relative;
+      background:#000;
+    }
+
+    /* --- SLIDE STYLE --- */
+    .slide {
+      display:none;
+      height:100vh;
+      width:100%;
+      color:white;
+      padding:60px 20px;
+      text-align:center;
+      position:absolute;
+      top:0; left:0;
+      background-size: 100% 100%;  /
+      background-repeat: no-repeat;
+      background-position: center center;
+      transition:opacity 0.6s ease, background 1s ease-in-out;
+      overflow: hidden;
+    }
+    .slide.active {
+      display:block;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    /* Overlay gelap tipis supaya teks kelihatan */
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.25);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Semua elemen di dalam slide di atas overlay */
+    .slide * {
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes fadeIn {
+      from { opacity:0; transform:translateY(30px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+
+    h2 {
+      font-size:2.3rem;
+      margin-bottom:10px;
+      text-shadow:2px 2px 8px #000;
+    }
+    h3 {
+      font-weight:400;
+      font-style:italic;
+      color:#ffeef3;
+      margin-bottom:15px;
+    }
+    p {
+      font-size:1.3rem;
+      line-height:1.6;
+      max-width:700px;
+      margin:0 auto;
+      text-shadow:1px 1px 6px rgba(0,0,0,0.6);
+      white-space:pre-line;
+    }
+
+    /* --- BUTTONS --- */
+    .controls { margin-top:40px; }
+    .btn {
+      padding:12px 26px;
+      font-size:1.05rem;
+      border:none;
+      border-radius:8px;
+      margin:8px;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:bold;
+    }
+    .btn:hover { transform:scale(1.08); }
+
+    /* Different styles per role */
+    .next {
+      background:linear-gradient(135deg, #ff8c94, #ffaaa5);
+      color:white;
+      box-shadow:0 4px 12px rgba(255, 140, 148, 0.4);
+    }
+    .next:hover {
+      box-shadow:0 6px 15px rgba(255, 140, 148, 0.6);
+    }
+    .back {
+      background:linear-gradient(135deg, #a18cd1, #fbc2eb);
+      color:white;
+      box-shadow:0 4px 12px rgba(161, 140, 209, 0.4);
+    }
+    .back:hover {
+      box-shadow:0 6px 15px rgba(161, 140, 209, 0.6);
+    }
+    .yes-btn {
+      background:linear-gradient(135deg, #ff758c, #ff7eb3);
+      color:white;
+      box-shadow:0 4px 15px rgba(255, 118, 157, 0.5);
+    }
+    .no-btn {
+      background:#ccc;
+      color:#333;
+    }
+
+    /* --- BACKGROUND THEMES --- */
+    .bg1 {
+      background-image:url('https://i.pinimg.com/736x/e6/92/2d/e6922d938db6f941732f0319f2378f76.jpg');
+      animation: bgDarkArt 20s ease infinite alternate;
+    }
+    .bg2 {
+      background-image:url('https://i.pinimg.com/736x/0e/e8/c9/0ee8c9596aed48b1b6d498b4527b2ad6.jpg');
+    }
+    .bg3 {
+      background-image:url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLFf8Ov_XA9M4C4kcoMAPRR8j_RlYSL9PfdST4rlISrBf04ouDIRFpkRXL-p4yuREXm3Q&usqp=CAU');
+    }
+    .bg4 {
+      background-image:url('https://preview.redd.it/inspired-by-a-previous-post-i-asked-chatgpt-to-represent-v0-havyw594lvsb1.jpg?width=640&crop=smart&auto=webp&s=4e6b17095e67813ab6ce20187dd213f74edfe3ed');
+    }
+    .bg5 {
+      background-image:url('https://images.squarespace-cdn.com/content/v1/606ae1caf837c344b6222358/1683282491542-FJ9M16S18H8NDG9BGKZM/Screenshot%252B2023-02-24%252Bat%252B12.51.49.jpg');
+    }
+    .bg6 {
+      background-image:url('https://img.freepik.com/premium-photo/dreamy-vision-heaven-with-ethereal-clouds-golden-light-casting-heavenly-glow_644385-537.jpg');
+    }
+    .bg-final {
+      background-image:url('https://img.artpal.com/574131/18-19-9-6-7-44-49m.jpg');
+    }
+
+    @keyframes bgDarkArt {
+      0% { filter: brightness(0.6) contrast(1.2) hue-rotate(0deg); }
+      50% { filter: brightness(0.8) contrast(1.0) hue-rotate(10deg); }
+      100% { filter: brightness(0.6) contrast(1.2) hue-rotate(-10deg); }
+    }
+
+    @media (max-width:600px) {
+      h2 { font-size:1.6rem; }
+      p { font-size:1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slide 1 -->
+  <div class="slide bg1 active">
+    <h2>Reason 1</h2>
+    <h3>“Bayangan”</h3>
+    <p>Di antara gelapnya malam yang tajam,  
+kulihat sosokmu dalam diam.  
+Tak bercahaya, tapi menenangkan...  
+kamu, indah dalam kegelapan.</p>
+    <div class="controls">
+      <button class="btn next" onclick="nextSlide()">Next ➡️</button>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide bg2">
+    <h2>Reason 2</h2>
+    <h3>“Langit Tanpa Nama”</h3>
+    <p>Bintang jatuh tak secepat kamu datang.  
+Tanpa aba-aba, hatiku kau pegang.  
+You came like magic,  
+now I'm the spellbound.</p>
+    <div class="controls">
+      <button class="btn back" onclick="prevSlide()">⬅️ Back</button>
+      <button class="btn next" onclick="nextSlide()">Next ➡️</button>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide bg3">
+    <h2>Reason 3</h2>
+    <h3>“Sepi Kota”</h3>
+    <p>Lampu-lampu redup kota,  
+masih kalah dari mata kamu.  
+Di jalanan sepi ini,  
+aku cuma pengen jalan bareng kamu.</p>
+    <div class="controls">
+      <button class="btn back" onclick="prevSlide()">⬅️ Back</button>
+      <button class="btn next" onclick="nextSlide()">Next ➡️</button>
+    </div>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="slide bg4">
+    <h2>Reason 4</h2>
+    <h3>“Pagi Baru”</h3>
+    <p>Cahaya pagi enggan datang,  
+tapi kamu datang, lebih terang.  
+Like a morning I’ve been missing,  
+you’re my soft awakening.</p>
+    <div class="controls">
+      <button class="btn back" onclick="prevSlide()">⬅️ Back</button>
+      <button class="btn next" onclick="nextSlide()">Next ➡️</button>
+    </div>
+  </div>
+
+  <!-- Slide 5 -->
+  <div class="slide bg5">
+    <h2>Reason 5</h2>
+    <h3>“Bersemi”</h3>
+    <p>Dari dinginnya malam ke hangatmu,  
+hati ini tumbuh, tumbuh ke kamu.  
+You’re the first bloom  
+in a heart that forgot how to grow.</p>
+    <div class="controls">
+      <button class="btn back" onclick="prevSlide()">⬅️ Back</button>
+      <button class="btn next" onclick="nextSlide()">Next ➡️</button>
+    </div>
+  </div>
+
+  <!-- Slide 6 -->
+  <div class="slide bg6">
+    <h2>Reason 6</h2>
+    <h3>“Ringan”</h3>
+    <p>Kalau cinta itu angin,  
+maka kamu hembus yang paling ringan.  
+Dan di dadaku...  
+kamu tiup semua luka jadi reda.</p>
+    <div class="controls">
+      <button class="btn back" onclick="prevSlide()">⬅️ Back</button>
+      <button class="btn next" onclick="nextSlide()">Next ➡️</button>
+    </div>
+  </div>
+
+  <!-- Final -->
+  <div class="slide bg-final">
+    <h2>So... 💖</h2>
+    <p>Ini bukan soal berapa alasan,  
+tapi soal kamu yang selalu jadi jawaban.  
+So... will you?</p>
+<p class="creator">Created by Holloww</p>
+
+    <div class="controls">
+      <button class="btn yes-btn" onclick="sayYes()">Yes 💘</button>
+      <button class="btn no-btn" onclick="sayNo(this)">No 😅</button>
+    </div>
+  </div>
+
+  <script>
+    let current = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+    }
+
+    function nextSlide() {
+      if (current < slides.length - 1) {
+        current++;
+        showSlide(current);
+      }
+    }
+
+    function prevSlide() {
+      if (current > 0) {
+        current--;
+        showSlide(current);
+      }
+    }
+
+    function sayYes() {
+      alert("Yay! 🥰 You're officially mine now! Let’s make memories 💫");
+    }
+
+    function sayNo(btn) {
+      const x = Math.floor(Math.random() * 300) - 150;
+      const y = Math.floor(Math.random() * 300) - 150;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+  </script>
+</body>
+</html>
